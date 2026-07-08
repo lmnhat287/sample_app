@@ -1,0 +1,15 @@
+.like-section
+  span.badge
+    | #{micropost.likers.count} Likes
+  
+  - if current_user != micropost.user
+    |  | 
+    - if current_user&.liked?(micropost)
+      - current_like = Like.find_by(user_id: current_user.id, micropost_id: micropost.id)
+      - if current_like.present?
+        = button_to "Unlike", like_path(current_like), method: :delete, class: "btn-link text-danger"
+    - else
+      = button_to "Like", micropost_likes_path(micropost), method: :post, class: "btn-link text-primary"
+  - else
+    |  | 
+    span.text-muted style="font-size: 11px; font-style: italic;" (Your post)

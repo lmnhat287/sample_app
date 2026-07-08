@@ -1,0 +1,36 @@
+- provide(:title, "Edit Post")
+h1 Edit Post
+
+.row
+  .col-md-6.col-md-offset-3
+    = form_with(model: @micropost, url: micropost_path(@micropost), method: :patch, local: true) do |f|
+      = render 'shared/error_messages', object: f.object
+
+      .field
+        = f.text_area :content, placeholder: "Update post content...", class: "form-control"
+      .image-edit-section
+        - if @micropost.image.attached?
+          .current-image-box
+            p Current Image:
+            = image_tag @micropost.display_image, class: "img-responsive micropost-preview"
+            
+        span.image
+          label Add/Change Image:
+          = f.file_field :image, accept: "image/jpeg,image/gif,image/png", id: "micropost_image"  
+      = f.submit "Save Changes", class: "btn btn-primary"
+script type="text/javascript"
+  |
+    document.addEventListener("turbo:load", function() {
+      const imageInput = document.querySelector("#micropost_image");
+      if (imageInput) {
+        imageInput.addEventListener("change", function() {
+          if (this.files && this.files[0]) {
+            const size_in_megabytes = this.files[0].size / 1024 / 1024;
+            if (size_in_megabytes > 5) {
+              alert("Maximum file size is 5MB. Please choose a smaller file.");
+              this.value = "";
+            }
+          }
+        });
+      }
+    });

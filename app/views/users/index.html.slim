@@ -1,0 +1,15 @@
+- provide(:title, "All users")
+h1 All users
+
+.search-container
+  = form_with(url: users_path, method: :get, local: true, class: "search-form") do |f|
+    .search-input-group.row
+      .col-xs-9.col-sm-9
+        = f.text_field :search, value: params[:search], placeholder: "Search users...", class: "form-control"
+      .col-xs-3.col-sm-3
+        = f.submit "Search", class: "btn btn-primary search-btn"
+
+= will_paginate
+ul.users
+  = render @users
+= will_paginate
