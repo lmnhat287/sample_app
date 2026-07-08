@@ -49,7 +49,7 @@ group :development, :test do
   gem 'minitest-reporters', '~> 1.6'
   gem 'slim_lint', require: false
   gem 'rubocop-rails-omakase', require: false
-  gem 'faker', '3.7.1'
+  gem 'faker', '3.8.0'
 end
 
 group :development do
