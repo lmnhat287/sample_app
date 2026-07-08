@@ -67,7 +67,7 @@ group :test do
   gem 'rails-controller-testing', '1.0.5'
   gem 'minitest'
   gem 'guard', '~> 2.18'
-  gem 'guard-minitest', '~> 2.4'
+  gem 'guard-minitest', '~> 3.0'
 end
 
 group :production do
